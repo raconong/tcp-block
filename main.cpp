@@ -100,16 +100,6 @@ bool get_mac(const char* dev){
     return success;
 }
 
-//정방향 차단
-//유해 패킷이 탐지되었을 때 같은 방향으로 송신되는 패킷을 Forward block packet
-// 반대 방향으로 송신되는 패킷을 Backward block packet이라고 한다
-//  유해 packet 탐지 및 차단 장비에서는 Forward와 Backward 방향으로 각각 RST 혹은 FIN 둘 중 하나를 선택하여 전송하게 된다.
-
-
-
-/*
- * 1. 정방향 차단 패킷 송신 (구조체 일괄 초기화 적용)
- */
 void send_forward_rst(EthHdr*oe, IpHdr* oi, TcpHdr*ot, int data_len){
     uint8_t buf[sizeof(EthHdr)+sizeof(IpHdr)+sizeof(TcpHdr)]{};
     EthHdr* eth=(EthHdr*)buf;
